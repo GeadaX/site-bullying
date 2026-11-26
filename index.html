@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BULLYING | Conscientização e Combate</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: #fff;
+    line-height: 1.6;
+}
+
+:root {
+    --red: #ed1717;
+    --dark: #101010;
+    --card: #1b1b1b;
+    --gray: #aaa;
+}
+
+header {
+    background: #080808;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--red);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+section {
+    padding: 75px 9%;
+}
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #080808 30%, rgba(0,0,0,.65)),
+    url("https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600")
+    center/cover;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    color: #ddd;
+    max-width: 550px;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #b90000;
+    transform: translateY(-2px);
+}
+
+.section-title {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.section-title span {
+    color: var(--red);
+}
+
+.subtitle {
+    color: var(--gray);
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #303030;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: var(--red);
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: var(--red);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #ccc;
+}
+
+.stats {
+    background: #171717;
+}
+
+.stat-number {
+    color: var(--red);
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-card small {
+    color: #888;
+    display: block;
+    margin-top: 12px;
+}
+
+.poll {
+    margin-bottom: 25px;
+}
+
+.poll label {
+    display: block;
+    padding: 12px;
+    margin: 10px 0;
+    background: #252525;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.poll label:hover {
+    background: #353535;
+}
+
+.poll input {
+    accent-color: var(--red);
+    margin-right: 10px;
+}
+
+.poll-result {
+    margin-top: 15px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.bar {
+    background: #333;
+    height: 9px;
+    border-radius: 10px;
+    margin: 7px 0 12px;
+    overflow: hidden;
+}
+
+.bar div {
+    background: var(--red);
+    height: 100%;
+    width: 0%;
+    transition: width .4s;
+}
+
+.help-number {
+    font-size: 32px;
+    color: var(--red);
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.help-card a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.help-card a:hover {
+    text-decoration: underline;
+}
+
+.warning {
+    background: #321313;
+    border-left: 4px solid var(--red);
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 5px;
+}
+
+footer {
+    background: #080808;
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 2px solid var(--red);
+    color: #888;
+}
+
+footer strong {
+    color: var(--red);
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+}
+</style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_ApprovalStatus msdt:dt="string">0</mso:_ApprovalStatus>
+<mso:_ApprovalAssignedTo msdt:dt="string"></mso:_ApprovalAssignedTo>
+<mso:_ApprovalRespondedBy msdt:dt="string"></mso:_ApprovalRespondedBy>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ANTI<span>BULLYING</span></div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#dados">Estatísticas</a>
+        <a href="#enquetes">Enquetes</a>
+        <a href="#ajuda">Ajuda</a>
+    </nav>
+</header>
+
+<!-- INÍCIO -->
+<section class="hero" id="inicio">
+    <div>
+        <h1>CHEGA DE<br><span>BULLYING!</span></h1>
+
+        <p>
+            Respeito não é uma opção, é uma obrigação.
+            Juntos podemos combater o bullying e construir
+            um ambiente mais seguro para todos.
+        </p>
+
+        <a href="#sobre" class="btn">SAIBA MAIS</a>
+    </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+    <h2 class="section-title">O QUE É <span>BULLYING?</span></h2>
+
+    <p class="subtitle">
+        Entenda o problema e saiba identificar suas manifestações.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Bullying verbal</h3>
+            <p>
+                Apelidos ofensivos, xingamentos, ameaças
+                e humilhações através das palavras.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Bullying físico</h3>
+            <p>
+                Agressões, empurrões, socos, chutes
+                e danos aos pertences da vítima.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Bullying psicológico</h3>
+            <p>
+                Intimidação, exclusão social, manipulação
+                e atitudes que prejudicam emocionalmente.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Cyberbullying</h3>
+            <p>
+                Humilhações, ameaças e exposição de pessoas
+                através das redes sociais e da internet.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ESTATÍSTICAS -->
+<section class="stats" id="dados">
+
+    <h2 class="section-title">BULLYING EM <span>NÚMEROS</span></h2>
+
+    <p class="subtitle">
+        Dados reais da Pesquisa Nacional de Saúde do Escolar
+        (PeNSE 2024), realizada pelo IBGE.
+    </p>
+
+    <div class="cards">
+
+        <div class="card stat-card">
+            <div class="stat-number">27,2%</div>
+            <p>
+                Dos estudantes relataram ter sofrido
+                humilhações recorrentes por colegas.
+            </p>
+            <small>Brasil — PeNSE 2024</small>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-number">12,7%</div>
+            <p>
+                Dos adolescentes sofreram bullying
+                nas redes sociais.
+            </p>
+            <small>Brasil — PeNSE 2024</small>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-number">30,1%</div>
+            <p>
+                Das meninas relataram humilhações
+                recorrentes por colegas.
+            </p>
+            <small>Brasil — PeNSE 2024</small>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-number">13,7%</div>
+            <p>
+                Dos estudantes declararam ter praticado
+                bullying nos últimos 30 dias.
+            </p>
+            <small>Brasil — PeNSE 2024</small>
+        </div>
+
+    </div>
+
+    <div class="warning">
+        <strong>Você sabia?</strong>
+        O bullying não acontece somente nas escolas.
+        Ele também pode ocorrer em casa, no trabalho,
+        em grupos e nas redes sociais.
+    </div>
+
+</section>
+
+<!-- FATOS -->
+<section id="fatos">
+
+    <h2 class="section-title">FATOS <span>IMPORTANTES</span></h2>
+
+    <p class="subtitle">
+        Informações que todos precisam conhecer.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>01. Não é brincadeira</h3>
+            <p>
+                Quando uma atitude humilha, machuca
+                e intimida repetidamente, ela pode
+                caracterizar bullying.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>02. Afeta a saúde mental</h3>
+            <p>
+                Pode provocar medo, isolamento,
+                ansiedade, tristeza e dificuldades
+                no aprendizado.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>03. A testemunha pode ajudar</h3>
+            <p>
+                Não incentive as agressões. Procure
+                um adulto de confiança e ajude a
+                vítima a buscar apoio.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>04. Existe proteção legal</h3>
+            <p>
+                A Lei 13.185/2015 instituiu o Programa
+                de Combate à Intimidação Sistemática
+                (Bullying) no Brasil.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ENQUETES -->
+<section class="stats" id="enquetes">
+
+    <h2 class="section-title">SUA OPINIÃO <span>IMPORTA!</span></h2>
+
+    <p class="subtitle">
+        Responda às enquetes e veja os resultados
+        registrados neste navegador.
+    </p>
+
+    <div class="cards">
+
+        <div class="card poll" data-poll="1">
+            <h3>1. Você já presenciou bullying?</h3>
+
+            <label>
+                <input type="radio" name="poll1" value="Sim">
+                Sim
+            </label>
+
+            <label>
+                <input type="radio" name="poll1" value="Não">
+                Não
+            </label>
+
+            <label>
+                <input type="radio" name="poll1" value="Não sei">
+                Não tenho certeza
+            </label>
+
+            <button class="btn" onclick="vote(1)">VOTAR</button>
+            <div class="poll-result" id="result1"></div>
+        </div>
+
+        <div class="card poll" data-poll="2">
+            <h3>2. O que você faria ao ver bullying?</h3>
+
+            <label>
+                <input type="radio" name="poll2" value="Ajudaria">
+                Ajudaria a vítima
+            </label>
+
+            <label>
+                <input type="radio" name="poll2" value="Denunciaria">
+                Denunciaria a situação
+            </label>
+
+            <label>
+                <input type="radio" name="poll2" value="Não saberia">
+                Não saberia como agir
+            </label>
+
+            <button class="btn" onclick="vote(2)">VOTAR</button>
+            <div class="poll-result" id="result2"></div>
+        </div>
+
+        <div class="card poll" data-poll="3">
+            <h3>3. Você acredita que o bullying pode ser evitado?</h3>
+
+            <label>
+                <input type="radio" name="poll3" value="Sim">
+                Sim
+            </label>
+
+            <label>
+                <input type="radio" name="poll3" value="Não">
+                Não
+            </label>
+
+            <label>
+                <input type="radio" name="poll3" value="Talvez">
+                Talvez
+            </label>
+
+            <button class="btn" onclick="vote(3)">VOTAR</button>
+            <div class="poll-result" id="result3"></div>
+        </div>
+
+    </div>
+
+    <div class="warning">
+        As enquetes são educativas e não coletam nomes.
+        Os votos ficam armazenados somente no navegador
+        utilizado. Não representam uma pesquisa nacional.
+    </div>
+
+</section>
+
+<!-- ORIENTAÇÕES -->
+<section id="orientacoes">
+
+    <h2 class="section-title">COMO <span>COMBATER?</span></h2>
+
+    <p class="subtitle">
+        Pequenas atitudes podem fazer uma grande diferença.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Para a vítima</h3>
+            <p>
+                Não se culpe pelo que aconteceu.
+                Conte a situação a alguém de confiança,
+                guarde provas e procure ajuda.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Para testemunhas</h3>
+            <p>
+                Não ria, compartilhe ou incentive
+                agressões. Apoie a vítima e comunique
+                o ocorrido a um responsável.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Para os agressores</h3>
+            <p>
+                Reconheça suas atitudes, respeite
+                as diferenças e procure orientação
+                para mudar seu comportamento.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Para as escolas</h3>
+            <p>
+                Promova palestras, rodas de conversa,
+                acolhimento, campanhas e canais
+                seguros de denúncia.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AJUDA -->
+<section class="stats" id="ajuda">
+
+    <h2 class="section-title">PRECISA DE <span>AJUDA?</span></h2>
+
+    <p class="subtitle">
+        Você não precisa enfrentar isso sozinho.
+        Existem canais que podem ajudar.
+    </p>
+
+    <div class="cards">
+
+        <div class="card help-card">
+            <h3>Disque 100</h3>
+            <div class="help-number">100</div>
+            <p>
+                Recebe denúncias de violações de direitos
+                humanos, inclusive contra crianças e adolescentes.
+                Atendimento gratuito, 24 horas.
+            </p>
+            <br>
+            <a href="https://www.gov.br/mdh/pt-br/acesso-a-informacao/disque-100"
+               target="_blank">SAIBA MAIS →</a>
+        </div>
+
+        <div class="card help-card">
+            <h3>CVV</h3>
+            <div class="help-number">188</div>
+            <p>
+                Apoio emocional gratuito e sigiloso,
+                disponível 24 horas para quem precisa
+                conversar.
+            </p>
+            <br>
+            <a href="https://www.cvv.org.br/"
+               target="_blank">ACESSAR SITE →</a>
+        </div>
+
+        <div class="card help-card">
+            <h3>SaferNet Brasil</h3>
+            <div class="help-number">ONLINE</div>
+            <p>
+                Oferece orientação sobre problemas
+                na internet, incluindo cyberbullying,
+                ameaças e exposição online.
+            </p>
+            <br>
+            <a href="https://canaldeajuda.org.br/"
+               target="_blank">PEDIR AJUDA →</a>
+        </div>
+
+        <div class="card help-card">
+            <h3>Emergência</h3>
+            <div class="help-number">190</div>
+            <p>
+                Polícia Militar. Ligue em situações
+                de perigo imediato ou ameaça à
+                integridade física.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="warning">
+        <strong>Importante:</strong>
+        Se você estiver sofrendo bullying, procure
+        um familiar, professor, orientador ou outro
+        adulto de confiança. Em situações de sofrimento
+        emocional intenso, procure também um serviço de saúde.
+    </div>
+
+</section>
+
+<!-- FONTES -->
+<section id="fontes">
+    <h2 class="section-title">FONTES E <span>REFERÊNCIAS</span></h2>
+
+    <div class="card">
+        <p>IBGE — Pesquisa Nacional de Saúde do Escolar (PeNSE 2024).</p>
+        <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46171-5-edicao-da-pense-meninas-sao-as-maiores-vitimas-de-violencia-sexual"
+           target="_blank">Consultar dados oficiais</a>
+
+        <hr style="border-color:#444; margin:18px 0;">
+
+        <p>Lei nº 13.185/2015 — Programa de Combate à Intimidação Sistemática.</p>
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13185.htm"
+           target="_blank">Consultar legislação</a>
+
+        <hr style="border-color:#444; margin:18px 0;">
+
+        <p>Ministério dos Direitos Humanos — Disque 100.</p>
+        <a href="https://www.gov.br/mdh/pt-br/acesso-a-informacao/disque-100"
+           target="_blank">Consultar canal oficial</a>
+    </div>
+</section>
+
+<footer>
+    <p><strong>ANTI BULLYING</strong></p>
+    <p>Respeitar é um dever. Combater o bullying é responsabilidade de todos.</p>
+    <p>Projeto educativo de conscientização.</p>
+</footer>
+
+<script>
+const options = {
+    1: ["Sim", "Não", "Não sei"],
+    2: ["Ajudaria", "Denunciaria", "Não saberia"],
+    3: ["Sim", "Não", "Talvez"]
+};
+
+function getVotes(id) {
+    return JSON.parse(localStorage.getItem("bullying_votes_" + id))
+        || { "Sim": 0, "Não": 0, "Não sei": 0,
+             "Ajudaria": 0, "Denunciaria": 0,
+             "Não saberia": 0, "Talvez": 0 };
+}
+
+function vote(id) {
+    const selected = document.querySelector(
+        'input[name="poll' + id + '"]:checked'
+    );
+
+    if (!selected) {
+        alert("Selecione uma opção antes de votar!");
+        return;
+    }
+
+    if (localStorage.getItem("bullying_voted_" + id)) {
+        alert("Você já votou nesta enquete neste navegador!");
+        return;
+    }
+
+    const votes = getVotes(id);
+    votes[selected.value]++;
+
+    localStorage.setItem("bullying_votes_" + id,
+                         JSON.stringify(votes));
+
+    localStorage.setItem("bullying_voted_" + id, "true");
+
+    showResults(id);
+}
+
+function showResults(id) {
+    const votes = getVotes(id);
+    const total = options[id].reduce(
+        (sum, option) => sum + votes[option], 0
+    );
+
+    let html = "<strong>Resultados desta enquete:</strong>";
+
+    options[id].forEach(option => {
+        const percentage = total
+            ? Math.round((votes[option] / total) * 100)
+            : 0;
+
+        html += `
+            <p>${option}: ${votes[option]} voto(s) — ${percentage}%</p>
+            <div class="bar">
+                <div style="width:${percentage}%"></div>
+            </div>
+        `;
+    });
+
+    html += `<small>Total de votos neste navegador: ${total}</small>`;
+
+    document.getElementById("result" + id).innerHTML = html;
+}
+
+[1, 2, 3].forEach(id => showResults(id));
+</script>
+
+</body>
+</html>
